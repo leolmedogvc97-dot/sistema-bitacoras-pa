@@ -160,7 +160,13 @@ def cargar_usuarios():
         "vallebravo.residencia": {"nombre": "ROBERTO GÓMEZ CRUZ", "pass": "Valle2026", "licencia": "VAL123456", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA VALLE DE BRAVO", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
         "tenancingo.residencia": {"nombre": "MARÍA ELENA SOTO VILLA", "pass": "Tenancingo2026", "licencia": "TEN123456", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA TENANCINGO", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
         "representacion.residencia": {"nombre": "REPRESENTACIÓN OFICIAL", "pass": "Representacion2026", "licencia": "REP123456", "rol": "Representación", "estado": "Estado de México", "jefatura": "REPRESENTACIÓN", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
-        "alejandro.garcia@pa.gob.mx": {"nombre": "LIC. ALEJANDRO GARCÍA LÓPEZ", "pass": "Alejandro2026", "licencia": "ALE123456", "rol": "Jefe de Residencia", "estado": "Estado de México", "jefatura": "RESIDENCIA TOLUCA", "jefe_residencia": "MTRO. GONZALO GABRIEL ESTRADA CERVANTES", "foto": "", "activo": True}
+        "alejandro.garcia@pa.gob.mx": {"nombre": "LIC. ALEJANDRO GARCÍA LÓPEZ", "pass": "Alejandro2026", "licencia": "ALE123456", "rol": "Jefe de Residencia", "estado": "Estado de México", "jefatura": "RESIDENCIA TOLUCA", "jefe_residencia": "MTRO. GONZALO GABRIEL ESTRADA CERVANTES", "foto": "", "activo": True},
+        # --- NUEVOS USUARIOS REGISTRADOS ---
+        "leonardo.banuelos@pa.gob.mx": {"nombre": "LEONARDO BAÑUELOS MERCED", "pass": "Leonardo2026", "licencia": "", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA VALLE DE BRAVO", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
+        "lgutierrezh@pa.gob.mx": {"nombre": "LUCINA GUTIÉRREZ HERNÁNDEZ", "pass": "Lucina2026", "licencia": "", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA TEXCOCO", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
+        "dvasquez@pa.gob.mx": {"nombre": "DOLORES VASQUEZ RUÍZ", "pass": "Dolores2026", "licencia": "", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA TENANCINGO", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
+        "jmanuel.delacruz@pa.gob.mx": {"nombre": "JUAN MANUEL DE LA CRUZ DOMÍNGUEZ", "pass": "Juan2026", "licencia": "", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA ATLACOMULCO", "jefe_residencia": "ING. GABRIEL ESTRADA", "foto": "", "activo": True},
+        "aolga.lopez@pa.gob.mx": {"nombre": "ANA OLGA TERESITA LÓPEZ VILCHIS", "pass": "Ana2026", "licencia": "", "rol": "Organizador Agrario (Operador)", "estado": "Estado de México", "jefatura": "RESIDENCIA TOLUCA", "jefe_residencia": "LIC. ALEJANDRO GARCÍA LÓPEZ", "foto": "", "activo": True}
     }
     if os.path.exists(USUARIOS_FILE):
         try:
@@ -333,10 +339,10 @@ if perfil == "Mi Perfil / Foto":
     datos_u_actual = usuarios_dict_perfil.get(current_email_key, {})
     
     st.info(f"""
-    * **Estado de Adscripción:** {datos_u_actual.get('estado', 'N/A')}
-    * **Jefatura de Residencia:** {datos_u_actual.get('jefatura', 'N/A')}
-    * **Jefe de Residencia Asignado:** {datos_u_actual.get('jefe_residencia', 'N/A')}
-    * **Rol en la Red:** {datos_u_actual.get('rol', 'N/A')}
+- **Estado de Adscripción:** {datos_u_actual.get('estado', 'N/A')}
+- **Jefatura de Residencia:** {datos_u_actual.get('jefatura', 'N/A')}
+- **Jefe de Residencia Asignado:** {datos_u_actual.get('jefe_residencia', 'N/A')}
+- **Rol en la Red:** {datos_u_actual.get('rol', 'N/A')}
     """)
     
     with st.form("form_foto_perfil"):
@@ -602,7 +608,7 @@ elif perfil == "Programación de Combustible y Viáticos":
                         "INDICADOR_POA": str(row.get("INDICADOR DEL POA EN QUE REPERCUTE EL USO DEL COMBUSTIBLE", "")).strip(),
                         "VIATICOS_REQ": str(row.get("¿SE REQUIEREN VIÁTICOS? (SÍ/NO)", "SÍ")).strip().upper(),
                         "IMPORTE_VIATICOS": float(row.get("IMPORTE DE VIÁTICOS ($)", 0.0)),
-                        "IMPORTE_COMBUSTIBLE": float(row.get("IMPORTE DE COMBUSTIBLE", 0.0)),
+                        "IMPORTE_COMBUSTIBLE": float(row.get("IMPORTE_COMBUSTIBLE", 0.0)),
                         "RESIDENCIA": res_asignada,
                         "ESTADO": estado_usuario_actual,
                         "ESTATUS": "REGISTRADO",
